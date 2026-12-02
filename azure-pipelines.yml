@@ -11,12 +11,12 @@ stages:
     - task: Npm@1
       inputs:
         command: 'install'
-        workingDir: '${Build.SourcesDirectory}'
+        workingDir: '$(Build.SourcesDirectory)'
 
     - task: Npm@1
       inputs:
         command: 'custom'
-        workingDir: '${Build.SourcesDirectory}'
+        workingDir: '$(Build.SourcesDirectory)'
         customCommand: 'run build'
 
     
