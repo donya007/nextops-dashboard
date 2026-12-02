@@ -33,12 +33,12 @@ stages:
       inputs:
         buildType: 'current'
         artifactName: 'nextops-frontendaa'
-        targetPath: '$(Build.ArtifactStagingDirectory)'
+        targetPath: '$(Build.ArtifactStagingDirectory/abc)'
 
     - task: CopyFilesOverSSH@0
       inputs:
         sshEndpoint: 'vm-01-svc-for-ssh'
-        sourceFolder: '$(Build.ArtifactStagingDirectory)'
+        sourceFolder: '$(Build.ArtifactStagingDirectory/abc)'
         contents: '**'
         targetFolder: '/var/www/html/'
         readyTimeout: '20000'
