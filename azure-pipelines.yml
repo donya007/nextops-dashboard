@@ -25,10 +25,16 @@ stages:
         ArtifactName: 'nextops-frontend'
         publishLocation: 'Container'
 
-# - stage: DeployStage
-#   jobs:
-#   - job:
-#     steps:
+- stage: DeployStage
+  jobs:
+  - job:
+    steps:
+    - task: DownloadPipelineArtifact@2
+      inputs:
+        buildType: 'current'
+        artifactName: 'nextops-frontend'
+        targetPath: '$(Build.ArtifactStagingDirectory)'
+
     
     
 
