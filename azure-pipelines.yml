@@ -22,7 +22,7 @@ stages:
     - task: PublishBuildArtifacts@1
       inputs:
         PathtoPublish: '$(Build.SourcesDirectory)/dist'
-        ArtifactName: 'nextops-frontend'
+        ArtifactName: 'nextops-frontenda'
         publishLocation: 'Container'
 
 - stage: DeployStage
@@ -32,7 +32,7 @@ stages:
     - task: DownloadPipelineArtifact@2
       inputs:
         buildType: 'current'
-        artifactName: 'nextops-frontend'
+        artifactName: 'nextops-frontenda'
         targetPath: '$(Build.ArtifactStagingDirectory)'
 
     - task: CopyFilesOverSSH@0
