@@ -19,11 +19,11 @@ stages:
         workingDir: '$(Build.SourcesDirectory)'
         customCommand: 'run build'
 
-#     - task: PublishBuildArtifacts@1
-#       inputs:
-#         PathtoPublish: '$(Build.SourcesDirectory)/dist'
-#         ArtifactName: 'nextops-frontendoing'
-#         publishLocation: 'Container'
+    - task: PublishBuildArtifacts@1
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/dist'
+        ArtifactName: 'nextops-frontendoing'
+        publishLocation: 'Container'
 
 # - stage: DeployStage
 #   jobs:
