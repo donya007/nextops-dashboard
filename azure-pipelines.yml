@@ -8,22 +8,16 @@ stages:
   jobs:
   - job: BuildJob
     steps:
-    - task: PowerShell@2
+    - task: Npm@1
       inputs:
-        targetType: 'inline'
-        script: 'Write-Host "Hello World"'
+        command: 'install'
+        workingDir: '${Build.SourcesDirectory}'
 
-
-    # - task: Npm@1
-    #   inputs:
-    #     command: 'install'
-    #     workingDir: '${Build.SourcesDirectory}'
-
-    # - task: Npm@1
-    #   inputs:
-    #     command: 'custom'
-    #     workingDir: '${Build.SourcesDirectory}'
-    #     customCommand: 'run build'
+    - task: Npm@1
+      inputs:
+        command: 'custom'
+        workingDir: '${Build.SourcesDirectory}'
+        customCommand: 'run build'
 
     
 
