@@ -25,7 +25,11 @@ stages:
         ArtifactName: 'nextops-frontend'
         publishLocation: 'Container'
 
-
+# - stage: DeployStage
+#   jobs:
+#   - job:
+#     steps:
+    
     
 
   
