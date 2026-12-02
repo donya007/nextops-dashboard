@@ -19,29 +19,29 @@ stages:
         workingDir: '$(Build.SourcesDirectory)'
         customCommand: 'run build'
 
-    - task: PublishBuildArtifacts@1
-      inputs:
-        PathtoPublish: '$(Build.SourcesDirectory)/dist'
-        ArtifactName: 'nextops-frontendoing'
-        publishLocation: 'Container'
+#     - task: PublishBuildArtifacts@1
+#       inputs:
+#         PathtoPublish: '$(Build.SourcesDirectory)/dist'
+#         ArtifactName: 'nextops-frontendoing'
+#         publishLocation: 'Container'
 
-- stage: DeployStage
-  jobs:
-  - job:
-    steps:
-    - task: DownloadPipelineArtifact@2
-      inputs:
-        buildType: 'current'
-        artifactName: 'nextops-frontendoing'
-        targetPath: '$(Build.ArtifactStagingDirectory)'
+# - stage: DeployStage
+#   jobs:
+#   - job:
+#     steps:
+#     - task: DownloadPipelineArtifact@2
+#       inputs:
+#         buildType: 'current'
+#         artifactName: 'nextops-frontendoing'
+#         targetPath: '$(Build.ArtifactStagingDirectory)'
 
-    - task: CopyFilesOverSSH@0
-      inputs:
-        sshEndpoint: 'vm-01-svc-for-ssh'
-        sourceFolder: '$(Build.ArtifactStagingDirectory)'
-        contents: '**'
-        targetFolder: '/var/www/html/'
-        readyTimeout: '20000'
+#     - task: CopyFilesOverSSH@0
+#       inputs:
+#         sshEndpoint: 'vm-01-svc-for-ssh'
+#         sourceFolder: '$(Build.ArtifactStagingDirectory)'
+#         contents: '**'
+#         targetFolder: '/var/www/html/'
+#         readyTimeout: '20000'
 
     
     
